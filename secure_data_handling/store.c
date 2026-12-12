@@ -59,7 +59,6 @@ int store_add(store_t *st, session_t *s)
 
 	n->next = st->head;
 	st->head = n;
-
 	return (1);
 }
 
@@ -78,7 +77,6 @@ session_t *store_get(store_t *st, const char *id)
 			return (cur->sess);
 		cur = cur->next;
 	}
-
 	return (NULL);
 }
 
@@ -91,7 +89,6 @@ int store_delete(store_t *st, const char *id, session_t **out)
 
 	prev = NULL;
 	cur = st->head;
-
 	while (cur)
 	{
 		if (cur->sess && cur->sess->id &&
@@ -113,7 +110,6 @@ int store_delete(store_t *st, const char *id, session_t **out)
 		prev = cur;
 		cur = cur->next;
 	}
-
 	return (0);
 }
 
@@ -132,7 +128,6 @@ void store_destroy(store_t *st)
 		free(cur);
 		cur = next;
 	}
-
 	st->head = NULL;
 }
 

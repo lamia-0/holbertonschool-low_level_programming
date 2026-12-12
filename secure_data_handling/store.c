@@ -3,12 +3,22 @@
 #include <string.h>
 #include "store.h"
 
+/**
+ * store_init - Initializes a store
+ * @st: Pointer to the store
+ */
 void store_init(store_t *st)
 {
 	if (st)
 		st->head = NULL;
 }
 
+/**
+ * node_create - Creates a new store node
+ * @s: Pointer to the session
+ *
+ * Return: New node, or NULL on failure
+ */
 static node_t *node_create(session_t *s)
 {
 	node_t *n;
@@ -22,6 +32,13 @@ static node_t *node_create(session_t *s)
 	return (n);
 }
 
+/**
+ * store_add - Adds a session to the store
+ * @st: Pointer to the store
+ * @s: Session to add
+ *
+ * Return: 1 on success, 0 on failure
+ */
 int store_add(store_t *st, session_t *s)
 {
 	node_t *n, *cur;
@@ -62,6 +79,13 @@ int store_add(store_t *st, session_t *s)
 	return (1);
 }
 
+/**
+ * store_get - Finds a session by ID
+ * @st: Pointer to the store
+ * @id: Session identifier
+ *
+ * Return: Session pointer, or NULL if not found
+ */
 session_t *store_get(store_t *st, const char *id)
 {
 	node_t *cur;
@@ -80,6 +104,14 @@ session_t *store_get(store_t *st, const char *id)
 	return (NULL);
 }
 
+/**
+ * store_delete - Removes a session from the store
+ * @st: Pointer to the store
+ * @id: Identifier of the session to delete
+ * @out: Receives the removed session if not NULL
+ *
+ * Return: 1 on success, 0 if not found
+ */
 int store_delete(store_t *st, const char *id, session_t **out)
 {
 	node_t *cur, *prev;
@@ -89,6 +121,7 @@ int store_delete(store_t *st, const char *id, session_t **out)
 
 	prev = NULL;
 	cur = st->head;
+
 	while (cur)
 	{
 		if (cur->sess && cur->sess->id &&
@@ -113,21 +146,26 @@ int store_delete(store_t *st, const char *id, session_t **out)
 	return (0);
 }
 
+/**
+ * store_destroy - Frees all nodes and sessions in a store
+ * @st: Pointer to the store
+ */
 void store_destroy(store_t *st)
 {
-	node_t *cur, *next;
+	node_t *cur;
 
-	if (!st)
+	if (st == NULL)
 		return;
 
-	cur = st->head;
-	while (cur)
+	while (st->head != NULL)
 	{
-		next = cur->next;
-		session_destroy(cur->sess);
+		cur = st->head;
+		st->head = cur->next;
+
+		if (cur->sess != NULL)
+			session_destroy(cur->sess);
+
 		free(cur);
-		cur = next;
 	}
-	st->head = NULL;
 }
 

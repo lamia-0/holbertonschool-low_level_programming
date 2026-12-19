@@ -69,7 +69,7 @@ static void print_ident(const unsigned char *data)
 	       data[EI_DATA] == ELFDATA2MSB ?
 	       "2's complement, big endian" : "2's complement, little endian");
 	printf("  %-34s %u%s\n", "Version:", data[EI_VERSION],
-	       data[EI_VERSION] == EV_CURRENT ? " (current)" : " <unknown>");
+	       data[EI_VERSION] == EV_CURRENT ? " (current)" : "");
 	print_osabi(data[EI_OSABI]);
 	printf("  %-34s %u\n", "ABI Version:", data[EI_ABIVERSION]);
 }
